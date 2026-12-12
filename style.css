@@ -184,3 +184,23 @@ a.cl:hover{border-color:rgba(79,140,255,.5)}
 .card.goal p{color:var(--text);margin:0;font-size:.95rem}
 @media(max-width:1000px){.about{grid-template-columns:1fr}.side{position:static}.narrow{max-width:none}}
 @media(max-width:640px){.goals{grid-template-columns:1fr}.quote{padding:28px 22px}.quote p{font-size:1.3rem}}
+
+/* avatar photo */
+.avatar{overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+/* experience page */
+.narrow-exp{max-width:78%}
+.exp{padding:28px 30px}
+.job-h{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.job-h h3{font-size:1.25rem}
+.co{color:var(--blue);margin-top:2px;font-size:.95rem}
+.date{font:.72rem var(--mono);color:var(--mute);padding-top:6px}
+.card p.sum{font-size:1rem;color:var(--text);margin:14px 0 20px}
+.resp,.checks{list-style:none;margin:10px 0 18px;padding:0;display:grid;gap:8px}
+.resp li,.checks li{position:relative;padding-left:20px;color:#c4cde3;font-size:.88rem;line-height:1.6}
+.resp li::before{content:"";position:absolute;left:3px;top:.65em;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.checks li{color:var(--text)}
+.checks li::before{content:"✓";position:absolute;left:0;color:var(--cyan)}
+.key{border:1px solid rgba(34,211,238,.25);background:rgba(34,211,238,.06);border-radius:12px;padding:16px 18px;margin-bottom:18px}
+.key .mono{color:var(--cyan)}
+@media(max-width:1000px){.narrow-exp{max-width:none}}
