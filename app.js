@@ -94,3 +94,20 @@ document.querySelectorAll("a.wa").forEach(a => {
     a.hidden = false;
   }
 });
+
+const cf = $("cform");
+if (cf) cf.addEventListener("submit", async e => {
+  e.preventDefault();
+  const status = $("cstatus"), btn = cf.querySelector("button");
+  btn.disabled = true;
+  status.textContent = "Sending...";
+  try {
+    const r = await fetch(cf.action, {method: "POST", body: new FormData(cf), headers: {Accept: "application/json"}});
+    if (!r.ok) throw new Error("failed");
+    cf.reset();
+    status.textContent = "Thank you. Your message has been sent, and I will get back to you soon.";
+  } catch (err) {
+    status.textContent = "Sorry, the message could not be sent. Please email hemanshuvala@gmail.com directly.";
+  }
+  btn.disabled = false;
+});
