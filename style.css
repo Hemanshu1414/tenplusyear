@@ -122,3 +122,16 @@ footer li a:hover{color:#fff}
 .soc svg{width:16px;height:16px}
 footer .soc{margin-top:8px}
 @media(prefers-reduced-motion:reduce){.soc a{transition:none}.soc a:hover{transform:none}}
+
+.cgrid{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;align-items:start}
+.clist{display:grid;gap:16px}
+.cl{display:flex;align-items:center;gap:16px;padding:22px 26px;text-decoration:none;font-weight:700}
+.cl::before{content:"";flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(79,140,255,.35),rgba(34,211,238,.15))}
+.cl small{display:block;color:var(--mute);font-weight:400;font-size:.9rem}
+a.cl:hover{border-color:rgba(79,140,255,.5)}
+a.wa[hidden]{display:none}
+.field{margin-bottom:18px}
+.field label{display:block;margin-bottom:6px;font-weight:600}
+.field input,.field textarea{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(6,10,22,.8);color:var(--text);font:1rem Manrope,sans-serif}
+.field textarea{min-height:170px;resize:vertical}
+@media(max-width:1000px){.cgrid{grid-template-columns:1fr}}
