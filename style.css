@@ -13,7 +13,7 @@ p{margin:0 0 1em}
 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* header */
 .top{position:sticky;top:0;z-index:20;background:rgba(6,12,28,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.18em;font-size:.95rem;text-decoration:none;color:#fff}
 .mark{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#2f6bff,#22d3ee);letter-spacing:0}
 .pill{display:flex;gap:2px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
@@ -123,10 +123,9 @@ footer li a:hover{color:#fff}
 footer .soc{margin-top:8px}
 @media(prefers-reduced-motion:reduce){.soc a{transition:none}.soc a:hover{transform:none}}
 
-.cgrid{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;align-items:start}
+.cgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:start}
 .clist{display:grid;gap:16px}
 .cl{display:flex;align-items:center;gap:16px;padding:22px 26px;text-decoration:none;font-weight:700}
-.cl::before{content:"";flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(79,140,255,.35),rgba(34,211,238,.15))}
 .cl small{display:block;color:var(--mute);font-weight:400;font-size:.9rem}
 a.cl:hover{border-color:rgba(79,140,255,.5)}
 a.wa[hidden]{display:none}
@@ -135,3 +134,22 @@ a.wa[hidden]{display:none}
 .field input,.field textarea{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(6,10,22,.8);color:var(--text);font:1rem Manrope,sans-serif}
 .field textarea{min-height:170px;resize:vertical}
 @media(max-width:1000px){.cgrid{grid-template-columns:1fr}}
+
+.cform{padding:44px 56px}
+.cform h2{font-size:2.2rem;margin:0 0 30px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field label i{color:#ff5d7a;font-style:normal}
+.hint{color:var(--mute);font-size:.95rem}
+.field .hint{display:block;margin-top:8px}
+.send{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:8px}
+.btn svg{width:20px;height:20px;vertical-align:-4px;margin-right:10px}
+#cstatus{margin:14px 0 0}
+.ico{flex:none;display:grid;place-items:center;width:40px;height:40px;color:#4f8cff}
+.ico svg{width:28px;height:28px}
+.ico.wico{width:66px;height:66px;border-radius:50%;background:#25d366;color:#fff}
+.ico.wico svg{width:34px;height:34px}
+.cl strong{display:block;font-size:1.2rem}
+.cl em{display:block;font-style:normal;color:#5fd39a;font-size:1.15rem;font-weight:600}
+.cl.wa{padding:30px 32px}
+@media(max-width:1000px){.cgrid{grid-template-columns:1fr}}
+@media(max-width:640px){.cform{padding:28px 22px}.two{grid-template-columns:1fr}}
