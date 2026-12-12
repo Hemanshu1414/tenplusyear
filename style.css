@@ -241,3 +241,7 @@ a.cl:hover{border-color:rgba(79,140,255,.5)}
 .btn.copy svg{width:15px;height:15px;vertical-align:-2px;margin-right:8px}
 .lk{background:none;border:0;color:var(--text);font:600 .85rem Manrope,sans-serif;cursor:pointer;padding:6px 0}
 .lk:hover{color:var(--cyan)}
+
+.proj .mono{margin:14px 0 4px}
+.proj .resp{margin:8px 0 14px}
+.proj .resp li{font-size:.85rem}

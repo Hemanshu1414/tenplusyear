@@ -1,22 +1,106 @@
 // ===== YOUR WHATSAPP NUMBER (country code + number, digits only, e.g. 919876543210) =====
 const WHATSAPP = "919375575727";
 
-// ===== EDIT YOUR ARTICLES HERE =====
-// Format: {title:"...", date:"Dec 2026", summary:"...", url:"https://..."},
-const ARTICLES = [
-];
-
 // ===== EDIT YOUR TOOLS TICKER, SKILLS AND PROMPTS HERE =====
 const TICKER = ["Playwright","JavaScript","Playwright MCP","Jenkins","Git","GitLab","Postman","JMeter","k6","PostgreSQL","JIRA","Confluence","GitHub Copilot","Cursor","Claude Code","DBeaver"];
 
 const SKILLS = {
- "Testing types":["Functional","Regression","Smoke and sanity","Integration","End-to-end","Exploratory","API","Mobile (Android, iOS)","Cross-browser","UAT","Performance","Security control checks"],
- "Automation":["Playwright","JavaScript","Playwright MCP","Stable DOM-based locators","Regression suites","Failure debugging"],
- "API and data":["Postman","JMeter","k6","PostgreSQL","DBeaver","Load test scripts"],
- "CI/CD":["Jenkins","Jenkinsfile pipelines","Git","GitLab","Regression and smoke runs"],
- "AI-assisted QA":["GitHub Copilot","Cursor","Claude","Claude Code","MCP connectors","Test case generation","Edge case discovery","Bug report drafting","Test data generation"],
- "Tools":["JIRA","Confluence","Bugzilla","Trello","Teamwork"],
- "Collaboration":["Agile and Scrum","Client UAT sessions","Root cause analysis","Mentoring juniors","International clients"]
+ "Software Testing": {
+  "d": "Core testing practice across web and mobile.",
+  "c": [
+   "Manual Testing",
+   "Functional Testing",
+   "Regression Testing",
+   "Smoke and Sanity Testing",
+   "Exploratory Testing",
+   "Integration Testing",
+   "End-to-End Testing",
+   "Cross-browser Testing",
+   "Mobile Testing",
+   "User Acceptance Testing"
+  ]
+ },
+ "Automation": {
+  "d": "Frameworks and languages for automated testing.",
+  "c": [
+   "Playwright",
+   "JavaScript",
+   "Playwright MCP",
+   "Stable DOM Locators",
+   "XPath and CSS Selectors",
+   "Regression Suites",
+   "Failure Debugging",
+   "Selenium Basics"
+  ]
+ },
+ "API Testing": {
+  "d": "Validating services beyond the UI.",
+  "c": [
+   "Postman",
+   "REST APIs",
+   "Request and Response Checks",
+   "Schema Validation",
+   "HTTP Status Codes",
+   "Positive and Negative Testing",
+   "PostgreSQL Checks"
+  ]
+ },
+ "Performance Testing": {
+  "d": "Making sure the product stays fast under load.",
+  "c": [
+   "JMeter",
+   "k6",
+   "Load Testing",
+   "Stress Testing",
+   "Field-operation Scenarios"
+  ]
+ },
+ "CI/CD & DevOps": {
+  "d": "Getting tests into the delivery pipeline.",
+  "c": [
+   "Jenkins",
+   "Jenkinsfile Pipelines",
+   "Git",
+   "GitLab",
+   "Regression and Smoke Runs"
+  ]
+ },
+ "Tools & Collaboration": {
+  "d": "How work is tracked, versioned and shared.",
+  "c": [
+   "JIRA",
+   "Confluence",
+   "Bugzilla",
+   "Trello",
+   "Teamwork",
+   "DBeaver"
+  ]
+ },
+ "Emerging Areas": {
+  "d": "Where QA is heading next.",
+  "c": [
+   "AI in Software Testing",
+   "AI Test Case Generation",
+   "Playwright MCP",
+   "GitHub Copilot",
+   "Cursor",
+   "Claude",
+   "Claude Code",
+   "AI Failure Debugging",
+   "Test Data Generation"
+  ]
+ },
+ "Working with Teams": {
+  "d": "Quality beyond individual test execution.",
+  "c": [
+   "Agile and Scrum",
+   "Requirement Analysis",
+   "Client UAT Sessions",
+   "Root Cause Analysis",
+   "Mentoring Juniors",
+   "International Clients"
+  ]
+ }
 };
 
 // Prompt fields: cat, title, desc (one line), tags, text (the prompt itself)
@@ -46,18 +130,11 @@ if (tabs) {
   const names = Object.keys(SKILLS), panel = $("panel");
   const show = n => {
     tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.n === n));
-    panel.innerHTML = `<h3>${esc(n)}</h3><div class="chips">${SKILLS[n].map(s => `<span>${esc(s)}</span>`).join("")}</div>`;
+    panel.innerHTML = `<h3>${esc(n)}</h3><p class="lead" style="margin:6px 0 0;font-size:1rem">${esc(SKILLS[n].d)}</p><div class="chips">${SKILLS[n].c.map(s => `<span>${esc(s)}</span>`).join("")}</div>`;
   };
-  tabs.innerHTML = names.map(n => `<button data-n="${esc(n)}">${esc(n)}<em>${String(SKILLS[n].length).padStart(2, "0")}</em></button>`).join("");
+  tabs.innerHTML = names.map(n => `<button data-n="${esc(n)}">${esc(n)}<em>${String(SKILLS[n].c.length).padStart(2, "0")}</em></button>`).join("");
   tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.n); });
   show(names[0]);
-}
-
-const artBox = $("articles");
-if (artBox) {
-  artBox.innerHTML = ARTICLES.length ? ARTICLES.map(a =>
-    `<article class="card pcard"><span class="tag">${esc(a.date)}</span><h3><a href="${esc(a.url)}">${esc(a.title)}</a></h3><p>${esc(a.summary)}</p></article>`
-  ).join("") : '<p class="lead">No articles yet. Add your first one to the ARTICLES list in app.js.</p>';
 }
 
 // ----- prompt cards (home preview and library page) -----
