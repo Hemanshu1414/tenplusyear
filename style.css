@@ -152,3 +152,9 @@ a.cl:hover{border-color:rgba(79,140,255,.5)}
 @media(max-width:1000px){.pill{order:3;width:100%;overflow-x:auto}.hero,.glance,.journey,.skills,.cgrid{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}.fgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.grid3,.fgrid,.two{grid-template-columns:1fr}.passed{right:10px}.cform{padding:24px 20px}.cta{padding:8px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}.ticker{overflow-x:auto}.cursor{animation:none}.soc a{transition:none}.soc a:hover{transform:none}}
+
+.facts{display:grid;gap:12px;margin:16px 0 0}
+.facts div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.facts dt{color:var(--mute);font-size:.85rem}
+.facts dd{margin:0;font-weight:600;text-align:right;font-size:.9rem}
+.card p+.btns{margin-top:22px}
