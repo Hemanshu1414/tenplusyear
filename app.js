@@ -1,3 +1,6 @@
+// ===== YOUR WHATSAPP NUMBER (country code + number, digits only, e.g. 919876543210) =====
+const WHATSAPP = "919375575727";
+
 // ===== EDIT YOUR ARTICLES HERE =====
 // Format: {title:"...", date:"Dec 2026", summary:"...", url:"https://..."},
 const ARTICLES = [
@@ -84,3 +87,10 @@ if (box) {
   box.addEventListener("click", copyHandler);
   render();
 }
+
+document.querySelectorAll("a.wa").forEach(a => {
+  if (/^\d{10,15}$/.test(WHATSAPP)) {
+    a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hi Hemanshu, I found your portfolio and would like to connect.");
+    a.hidden = false;
+  }
+});
