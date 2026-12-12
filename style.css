@@ -245,3 +245,12 @@ a.cl:hover{border-color:rgba(79,140,255,.5)}
 .proj .mono{margin:14px 0 4px}
 .proj .resp{margin:8px 0 14px}
 .proj .resp li{font-size:.85rem}
+
+/* home: bottom row of At a glance */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.qb svg{width:30px;height:30px;color:var(--cyan)}
+.qb p{font-size:1.3rem;line-height:1.6;font-weight:500;margin:14px 0 18px;color:#fff}
+.live{display:flex;align-items:center;gap:10px}
+.live::before{content:"";width:9px;height:9px;border-radius:50%;background:#10d9a0}
+.pair .areas span{padding:9px 18px;font-size:.95rem;border-radius:999px}
+@media(max-width:1000px){.pair{grid-template-columns:1fr}}
