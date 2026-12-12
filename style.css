@@ -184,4 +184,4 @@ h1{font-size:clamp(2.8rem,6.4vw,6rem)}
  .pill::-webkit-scrollbar{display:none}
  .logo,.cta{flex:none}
 }
-@media(max-width:640px){html{font-size:16.5px}}
+@media(max-width:640px){html{font: size 14px;}}
