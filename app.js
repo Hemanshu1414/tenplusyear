@@ -3,7 +3,19 @@
 const ARTICLES = [
 ];
 
-// ===== EDIT YOUR PROMPT LIBRARY HERE =====
+// ===== EDIT YOUR TOOLS TICKER, SKILLS AND PROMPTS HERE =====
+const TICKER = ["Playwright","JavaScript","Playwright MCP","Jenkins","Git","GitLab","Postman","JMeter","k6","PostgreSQL","JIRA","Confluence","GitHub Copilot","Cursor","Claude Code","DBeaver"];
+
+const SKILLS = {
+ "Testing types":["Functional","Regression","Smoke and sanity","Integration","End-to-end","Exploratory","API","Mobile (Android, iOS)","Cross-browser","UAT","Performance","Security control checks"],
+ "Automation":["Playwright","JavaScript","Playwright MCP","Stable DOM-based locators","Regression suites","Failure debugging"],
+ "API and data":["Postman","JMeter","k6","PostgreSQL","DBeaver","Load test scripts"],
+ "CI/CD":["Jenkins","Jenkinsfile pipelines","Git","GitLab","Regression and smoke runs"],
+ "AI-assisted QA":["GitHub Copilot","Cursor","Claude","Claude Code","MCP connectors","Test case generation","Edge case discovery","Bug report drafting","Test data generation"],
+ "Tools":["JIRA","Confluence","Bugzilla","Trello","Teamwork"],
+ "Collaboration":["Agile and Scrum","Client UAT sessions","Root cause analysis","Mentoring juniors","International clients"]
+};
+
 const PROMPTS = [
  {cat:"Test design",title:"Test cases from a user story",text:"Act as a senior QA engineer. From the user story and acceptance criteria below, write test cases in a table with ID, title, preconditions, steps, expected result and priority. Include positive, negative, boundary and permission cases.\n\nUser story:\n[paste here]"},
  {cat:"Test design",title:"Edge cases and risks",text:"List edge cases, data boundaries, concurrency issues and failure scenarios a tester often misses for this feature. Group them by risk level and say why each matters.\n\nFeature:\n[paste here]"},
@@ -17,35 +29,58 @@ const PROMPTS = [
 ];
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
 
-const artBox = document.getElementById("articles");
-if (artBox) {
-  artBox.innerHTML = ARTICLES.length ? ARTICLES.map(a =>
-    `<article class="item"><h3><a href="${esc(a.url)}">${esc(a.title)}</a></h3><p class="tags">${esc(a.date)}</p><p>${esc(a.summary)}</p></article>`
-  ).join("") : "<p>No articles yet. Add your first one in the ARTICLES list in app.js.</p>";
+const ticker = $("ticker");
+if (ticker) ticker.innerHTML = '<div class="track">' + [...TICKER, ...TICKER].map(t => `<span>${esc(t)}</span>`).join("") + "</div>";
+
+const tabs = $("tabs");
+if (tabs) {
+  const names = Object.keys(SKILLS), panel = $("panel");
+  const show = n => {
+    tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.n === n));
+    panel.innerHTML = `<h3>${esc(n)}</h3><div class="chips">${SKILLS[n].map(s => `<span>${esc(s)}</span>`).join("")}</div>`;
+  };
+  tabs.innerHTML = names.map(n => `<button data-n="${esc(n)}">${esc(n)}<em>${String(SKILLS[n].length).padStart(2, "0")}</em></button>`).join("");
+  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.n); });
+  show(names[0]);
 }
 
-const box = document.getElementById("prompts");
+const artBox = $("articles");
+if (artBox) {
+  artBox.innerHTML = ARTICLES.length ? ARTICLES.map(a =>
+    `<article class="card pcard"><span class="tag">${esc(a.date)}</span><h3><a href="${esc(a.url)}">${esc(a.title)}</a></h3><p>${esc(a.summary)}</p></article>`
+  ).join("") : '<p class="lead">No articles yet. Add your first one to the ARTICLES list in app.js.</p>';
+}
+
+const card = (p, full) => `<article class="card pcard${full ? " full" : ""}"><span class="tag">${esc(p.cat)}</span><h3>${esc(p.title)}</h3><pre>${esc(p.text)}</pre><button class="btn ghost sm" data-i="${p.i}">Copy prompt</button></article>`;
+const copyHandler = e => {
+  const b = e.target.closest("button[data-i]");
+  if (!b) return;
+  navigator.clipboard.writeText(PROMPTS[b.dataset.i].text).then(() => {
+    b.textContent = "Copied";
+    setTimeout(() => b.textContent = "Copy prompt", 1500);
+  });
+};
+
+const prev = $("promptPreview");
+if (prev) {
+  prev.innerHTML = [0, 2, 4].map(i => card({...PROMPTS[i], i}, false)).join("");
+  prev.addEventListener("click", copyHandler);
+}
+
+const box = $("prompts");
 if (box) {
-  const q = document.getElementById("q"), cat = document.getElementById("cat");
+  const q = $("q"), cat = $("cat");
   [...new Set(PROMPTS.map(p => p.cat))].forEach(c => cat.add(new Option(c, c)));
   const render = () => {
     const term = q.value.toLowerCase();
     const list = PROMPTS.map((p, i) => ({...p, i})).filter(p =>
       (!cat.value || p.cat === cat.value) && (p.title + p.text).toLowerCase().includes(term));
-    box.innerHTML = list.length ? list.map(p =>
-      `<article class="item"><h3>${esc(p.title)}</h3><span class="tags">${esc(p.cat)}</span><pre class="prompt">${esc(p.text)}</pre><button class="btn small" data-i="${p.i}">Copy prompt</button></article>`
-    ).join("") : "<p>No prompts match. Clear the search or pick another category.</p>";
+    box.innerHTML = list.length ? list.map(p => card(p, true)).join("") : '<p class="lead">No prompts match. Clear the search or pick another category.</p>';
   };
   q.addEventListener("input", render);
   cat.addEventListener("change", render);
-  box.addEventListener("click", e => {
-    const b = e.target.closest("button[data-i]");
-    if (!b) return;
-    navigator.clipboard.writeText(PROMPTS[b.dataset.i].text).then(() => {
-      b.textContent = "Copied";
-      setTimeout(() => b.textContent = "Copy prompt", 1500);
-    });
-  });
+  box.addEventListener("click", copyHandler);
   render();
 }
