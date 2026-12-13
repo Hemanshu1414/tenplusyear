@@ -1,9 +1,11 @@
-
 {
   "name": "tenplusyear-website",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "build": "node -e \"console.log('Static website build completed successfully')\""
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
   }
 }

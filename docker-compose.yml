@@ -1,0 +1,20 @@
+services:
+  site:
+    build: .
+    ports:
+      - "8080:80"
+
+  tests:
+    profiles: ["test"]
+    image: mcr.microsoft.com/playwright:v1.49.1-noble
+    working_dir: /app
+    ipc: host
+    depends_on:
+      - site
+    environment:
+      - BASE_URL=http://site
+      - CI=true
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: sh -c "npm ci && npx playwright test"
